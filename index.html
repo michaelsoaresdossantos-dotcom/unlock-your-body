@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Your Body — The Male Presence Method | Michael Soares</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --red: #E30613;
+    --red-dark: #A00010;
+    --white: #FFFFFF;
+    --gray: #888888;
+    --gray-light: #CCCCCC;
+    --gray-mid: #333333;
+    --gold: #C9A84C;
+    --dark: #111111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    background: var(--red);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 80px 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(227,6,19,0.25) 0%, transparent 65%),
+                linear-gradient(135deg, #0A0A0A 50%, #1a0305 100%);
+    z-index: 0;
+  }
+  .hero-accent { position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: var(--red); z-index: 2; }
+  .hero-accent-gold { position: absolute; top: 0; right: 6px; width: 2px; height: 40%; background: var(--gold); z-index: 2; }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-tag {
+    display: inline-block; background: var(--red); color: var(--white);
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    padding: 6px 14px; margin-bottom: 32px; text-transform: uppercase;
+  }
+  .hero-pre { font-size: clamp(14px, 2vw, 17px); font-weight: 400; color: var(--gray-light); margin-bottom: 8px; letter-spacing: 1px; }
+  .hero-pre span { color: var(--red); font-weight: 700; }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(60px, 10vw, 110px);
+    font-weight: 700; line-height: 0.9;
+    text-transform: uppercase; color: var(--white);
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero-rule { width: 200px; height: 3px; background: linear-gradient(to right, var(--gold), transparent); margin: 24px 0; }
+  .hero-sub { font-size: clamp(14px, 1.8vw, 17px); font-weight: 400; color: var(--gray-light); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
+  .hero-cta {
+    display: inline-block; background: var(--red); color: var(--white);
+    font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600;
+    letter-spacing: 2px; padding: 20px 48px; text-decoration: none;
+    text-transform: uppercase; transition: all 0.2s ease;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(227,6,19,0.4); background: #c0000f; }
+  .hero-price-note { margin-top: 16px; font-size: 13px; color: var(--gray); }
+  .hero-price-note del { color: var(--gray); }
+  .hero-price-note strong { color: var(--white); font-size: 16px; }
+
+  section { padding: 80px 40px; }
+  .container { max-width: 820px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; background: var(--red); color: var(--white);
+    font-size: 9px; font-weight: 700; letter-spacing: 3px;
+    padding: 5px 12px; text-transform: uppercase; margin-bottom: 20px;
+  }
+  h2 { font-family: 'Oswald', sans-serif; font-size: clamp(36px, 6vw, 58px); font-weight: 700; text-transform: uppercase; line-height: 1; margin-bottom: 16px; }
+  .rule { width: 80px; height: 2px; background: var(--gold); margin-bottom: 32px; }
+  p { font-size: 15px; color: var(--gray-light); line-height: 1.8; margin-bottom: 20px; }
+
+  .identification { background: var(--dark); }
+  .id-list { list-style: none; margin: 32px 0; }
+  .id-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gray-mid); font-size: 15px; color: var(--gray-light); }
+  .id-list li:last-child { border-bottom: none; }
+  .id-dot { width: 10px; height: 10px; background: var(--red); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .id-conclusion { background: var(--gray-mid); border-left: 4px solid var(--red); padding: 20px 24px; margin-top: 24px; }
+  .id-conclusion p { margin: 0; font-weight: 600; color: var(--white); font-size: 15px; }
+  .id-conclusion p span { color: var(--red); }
+
+  .problem { background: var(--black); }
+  .problem-statement { font-family: 'Oswald', sans-serif; font-size: clamp(28px, 5vw, 48px); font-weight: 700; text-transform: uppercase; line-height: 1.1; margin: 32px 0; }
+  .problem-statement .highlight { color: var(--red); }
+  .problem-statement .small { font-size: 0.65em; color: var(--gray); display: block; }
+
+  .solution { background: linear-gradient(135deg, #0f0f0f 0%, #1a0305 100%); position: relative; overflow: hidden; }
+  .solution::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--red); }
+
+  .authority { background: var(--dark); border-top: 1px solid var(--gray-mid); }
+  .authority-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start; margin-top: 40px; }
+  @media(max-width: 700px) { .authority-inner { grid-template-columns: 1fr; gap: 32px; } }
+  .authority-avatar { background: var(--gray-mid); border: 3px solid var(--red); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 72px; font-weight: 700; color: rgba(227,6,19,0.3); position: relative; overflow: hidden; }
+  .authority-avatar::after { content: 'MS'; position: absolute; font-size: 120px; color: rgba(227,6,19,0.08); }
+  .authority-name { font-family: 'Oswald', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 700; text-transform: uppercase; line-height: 1; margin-bottom: 6px; }
+  .authority-title { font-size: 12px; letter-spacing: 3px; color: var(--red); text-transform: uppercase; margin-bottom: 28px; font-weight: 600; }
+  .authority-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 28px 0; }
+  .stat-item { background: var(--gray-mid); padding: 20px; border-left: 3px solid var(--red); }
+  .stat-item:nth-child(even) { border-left-color: var(--gold); }
+  .stat-num { font-family: 'Oswald', sans-serif; font-size: 36px; font-weight: 700; color: var(--white); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--gray); letter-spacing: 1px; margin-top: 4px; line-height: 1.4; }
+  .authority-bio { font-size: 14px; color: var(--gray-light); line-height: 1.8; margin: 0; }
+  .authority-bio strong { color: var(--white); }
+
+  .benefits { background: var(--black); }
+  .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  @media(max-width: 600px) { .benefit-grid { grid-template-columns: 1fr; } }
+  .benefit-item { background: var(--gray-mid); padding: 24px; border-left: 3px solid transparent; transition: border-color 0.2s; }
+  .benefit-item:hover { border-left-color: var(--red); }
+  .benefit-item:nth-child(odd):hover { border-left-color: var(--gold); }
+  .benefit-icon { width: 36px; height: 36px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .benefit-title { font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 600; text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+  .benefit-desc { font-size: 13px; color: var(--gray); line-height: 1.6; margin: 0; }
+
+  .method { background: var(--dark); }
+  .pillars { margin-top: 40px; display: flex; flex-direction: column; gap: 2px; }
+  .pillar { display: flex; align-items: center; background: var(--gray-mid); overflow: hidden; transition: background 0.2s; }
+  .pillar:hover { background: #3a3a3a; }
+  .pillar-num { background: var(--red); font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; color: var(--white); width: 70px; min-width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; }
+  .pillar-content { padding: 16px 24px; }
+  .pillar-title { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; color: var(--white); text-transform: uppercase; margin-bottom: 4px; }
+  .pillar-desc { font-size: 13px; color: var(--gray); margin: 0; }
+
+  .transformation { background: var(--black); }
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  @media(max-width: 600px) { .before-after { grid-template-columns: 1fr; } }
+  .before, .after { padding: 36px; }
+  .before { background: #1a1a1a; border-top: 4px solid #444; }
+  .after { background: #1a0305; border-top: 4px solid var(--red); }
+  .ba-label { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; }
+  .after .ba-label { color: var(--red); }
+  .ba-list { list-style: none; }
+  .ba-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .ba-list li:last-child { border-bottom: none; }
+  .ba-marker { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .before .ba-marker { color: #555; }
+  .after .ba-marker { color: var(--red); }
+  .ba-text strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .before .ba-text strong { color: #666; }
+  .after .ba-text strong { color: var(--white); }
+  .ba-text span { font-size: 12px; color: var(--gray); }
+
+  .testimonials { background: var(--dark); }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  @media(max-width: 600px) { .testi-grid { grid-template-columns: 1fr; } }
+  .testi-item { background: var(--gray-mid); padding: 28px; border-left: 3px solid var(--red); }
+  .testi-quote { font-size: 40px; color: rgba(227,6,19,0.3); font-family: Georgia, serif; line-height: 1; margin-bottom: 12px; }
+  .testi-text { font-size: 14px; color: var(--gray-light); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testi-author { font-size: 12px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 1px; }
+  .testi-role { font-size: 11px; color: var(--gray); margin-top: 3px; }
+  .testi-note { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); padding: 16px 20px; margin-top: 32px; font-size: 12px; color: var(--gold); text-align: center; letter-spacing: 0.5px; }
+
+  .price-section { background: linear-gradient(135deg, #0f0505 0%, #1a0305 100%); text-align: center; border-top: 4px solid var(--red); }
+  .timer-block { background: rgba(0,0,0,0.4); border: 1px solid rgba(227,6,19,0.3); padding: 20px; margin-bottom: 32px; display: inline-block; min-width: 320px; }
+  .timer-label { font-size: 10px; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; margin-bottom: 12px; }
+  .timer-digits { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .timer-unit { text-align: center; }
+  .timer-num { font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700; color: var(--red); line-height: 1; min-width: 54px; background: rgba(227,6,19,0.1); padding: 4px 8px; }
+  .timer-sep { font-family: 'Oswald', sans-serif; font-size: 36px; color: var(--red); opacity: 0.5; margin-bottom: 16px; }
+  .timer-unit-label { font-size: 9px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+  .price-box { max-width: 520px; margin: 0 auto; background: var(--gray-mid); padding: 48px; position: relative; }
+  .price-box::before { content: ''; position: absolute; inset: 0; border: 1px solid rgba(227,6,19,0.3); pointer-events: none; }
+  .price-original { font-size: 18px; color: var(--gray); text-decoration: line-through; margin-bottom: 8px; display: block; }
+  .price-main { font-family: 'Oswald', sans-serif; font-size: 72px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 8px; }
+  .price-main sup { font-size: 32px; vertical-align: top; margin-top: 10px; display: inline-block; }
+  .price-note { font-size: 13px; color: var(--gray); margin-bottom: 36px; }
+  .price-cta { display: block; background: var(--red); color: var(--white); font-family: 'Oswald', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 2px; padding: 22px 48px; text-decoration: none; text-transform: uppercase; transition: all 0.2s ease; margin-bottom: 20px; }
+  .price-cta:hover { background: #c0000f; transform: translateY(-2px); box-shadow: 0 10px 40px rgba(227,6,19,0.4); }
+  .price-guarantee { font-size: 12px; color: var(--gray); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; }
+  .guarantee-icon { width: 32px; height: 32px; border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+  .guarantee-section { background: var(--dark); border-top: 1px solid var(--gray-mid); }
+  .guarantee-box { display: flex; align-items: center; gap: 40px; max-width: 700px; margin: 0 auto; }
+  @media(max-width: 600px) { .guarantee-box { flex-direction: column; text-align: center; } }
+  .guarantee-badge { width: 120px; height: 120px; border: 3px solid var(--gold); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+  .guarantee-badge .days { font-size: 44px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .guarantee-badge .dias { font-size: 11px; color: var(--gray); letter-spacing: 2px; }
+
+  .faq-section { background: var(--black); }
+  .faq-list { margin-top: 40px; display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { background: var(--gray-mid); overflow: hidden; }
+  .faq-question { padding: 22px 24px; font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: background 0.2s; }
+  .faq-question:hover { background: #3a3a3a; }
+  .faq-question.open { color: var(--red); }
+  .faq-arrow { font-size: 20px; color: var(--red); transition: transform 0.3s ease; flex-shrink: 0; margin-left: 16px; }
+  .faq-question.open .faq-arrow { transform: rotate(45deg); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; padding: 0 24px; }
+  .faq-answer.open { max-height: 300px; padding: 0 24px 22px; }
+  .faq-answer p { font-size: 14px; color: var(--gray-light); margin: 0; line-height: 1.8; }
+
+  .final-cta { background: var(--black); text-align: center; border-top: 4px solid var(--red); padding: 80px 40px 100px; }
+  .final-cta h2 { margin-bottom: 8px; }
+  .final-cta p { max-width: 500px; margin: 0 auto 40px; }
+
+  footer { background: #050505; border-top: 1px solid var(--gray-mid); padding: 32px 40px; text-align: center; }
+  .footer-logo { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .footer-logo span { color: var(--red); }
+  .footer-tagline { font-size: 11px; color: var(--gray); letter-spacing: 3px; margin-bottom: 16px; }
+  .footer-copy { font-size: 11px; color: #444; }
+
+  .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; background: var(--red); z-index: 999; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 14px 20px; transform: translateY(100%); transition: transform 0.4s ease; }
+  .sticky-cta.visible { transform: translateY(0); }
+  .sticky-price { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .sticky-price del { color: rgba(255,255,255,0.5); }
+  .sticky-price strong { color: white; font-size: 18px; }
+  .sticky-btn { background: var(--white); color: var(--red); font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; padding: 10px 28px; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: opacity 0.2s; }
+  .sticky-btn:hover { opacity: 0.9; }
+  @media(max-width: 480px) { .sticky-cta { flex-direction: column; gap: 10px; padding: 12px; } }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">🔴 LAUNCH — Limited time offer: From $34 for only $17</div>
+
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-accent-gold"></div>
+  <div class="hero-content fade-up visible">
+    <div class="hero-tag">The Male Presence Method • by Michael Soares</div>
+    <p class="hero-pre">You are not broken. <span>You are blocked.</span></p>
+    <h1>UNLOCK<br><span class="red">YOUR BODY</span></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Discover why men 40+ get blocked — and the practical method to unlock your body, reclaim your presence, and be perceived as you truly are.</p>
+    <a href="https://michaeldossantos.gumroad.com/l/unlock-your-body" class="hero-cta">I Want to Unlock Now →</a>
+    <p class="hero-price-note"><del>From $34.00</del> — for only <strong>$17.00</strong> &nbsp;|&nbsp; Instant access</p>
+  </div>
+</section>
+
+<section class="identification">
+  <div class="container">
+    <span class="section-tag">Do you identify?</span>
+    <h2>Do these signs<br><span style="color:var(--red)">describe you?</span></h2>
+    <div class="rule"></div>
+    <ul class="id-list">
+      <li><span class="id-dot"></span>You avoid exposure or being the center of attention.</li>
+      <li><span class="id-dot"></span>You feel constant tension in your body and jaw.</li>
+      <li><span class="id-dot"></span>You struggle to initiate conversations or approach people.</li>
+      <li><span class="id-dot"></span>You feel insecure even knowing what you are capable of.</li>
+      <li><span class="id-dot"></span>You tire easily, with low energy and motivation.</li>
+      <li><span class="id-dot"></span>You live on autopilot, without real presence or joy.</li>
+    </ul>
+    <div class="id-conclusion">
+      <p>This is not a lack of confidence. <span>It is a body block.</span> And it has a solution.</p>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="container fade-up">
+    <span class="section-tag">The real problem</span>
+    <h2>Most men look for<br>the <span style="color:var(--red)">wrong solution</span></h2>
+    <div class="rule"></div>
+    <p>Most men look for the solution in their head — read more, watch more, learn more. But the block remains.</p>
+    <div class="problem-statement">
+      The problem<br>
+      <span class="highlight">is not in your mind.</span><br>
+      <span class="small">It started in your body.</span>
+    </div>
+    <p>Accumulated tension. Suppressed emotions. Invisible patterns engraved in your muscle tissue over years. The body blocks. The presence weakens. Life passes.</p>
+    <p style="color:var(--white); font-weight:600;">The mind follows the body — not the other way around.</p>
+  </div>
+</section>
+
+<section class="solution">
+  <div class="container fade-up">
+    <span class="section-tag">The solution</span>
+    <h2>UNLOCK<br><span style="color:var(--red)">YOUR BODY</span></h2>
+    <div class="rule"></div>
+    <p style="font-size:16px; color:var(--gray-light);">A <strong style="color:var(--white)">50-page</strong> eBook developed for men who already have knowledge, experience and ability — but still feel something is blocking them.</p>
+    <p>This is not theory. It is a practical unlocking system with applicable exercises, direct insights and a complete male transformation method.</p>
+    <p style="color:var(--gold); font-weight:600; font-size:15px;">Unlocked body. Free mind. Real presence.</p>
+  </div>
+</section>
+
+<section class="authority">
+  <div class="container fade-up">
+    <span class="section-tag">Who created this method</span>
+    <h2>About<br><span style="color:var(--red)">Michael Soares</span></h2>
+    <div class="rule"></div>
+    <div class="authority-inner">
+      <div><div class="authority-avatar">MS</div></div>
+      <div>
+        <div class="authority-name">Michael<br>Soares</div>
+        <div class="authority-title">Physical Education Professional • Sports Announcer</div>
+        <div class="authority-stats">
+          <div class="stat-item">
+            <div class="stat-num">27</div>
+            <div class="stat-label">Years as a physical education professional</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">10</div>
+            <div class="stat-label">Years as a sports announcer at major events</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">CEOs</div>
+            <div class="stat-label">Personal trainer to executives and company directors</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">WTR</div>
+            <div class="stat-label">Official announcer since 2022 — Brazil's largest trail racing league</div>
+          </div>
+        </div>
+        <p class="authority-bio">Over <strong>27 years</strong> working inside and outside major companies — training CEOs, directors and high-performance leaders — Michael Soares observed a pattern that no leadership book explains: <strong>what separates the man who is perceived from the one who goes unnoticed is not in the mind. It is in the body.</strong></p>
+        <p class="authority-bio" style="margin-top:12px;">As the official announcer of <strong>WTR (World Trail Races)</strong> and a professional at high-level events, Michael combined decades of observing human behavior under pressure with movement science to create the <strong>Unlock Method</strong> — an applicable, direct and transformative system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container fade-up">
+    <span class="section-tag">What you get</span>
+    <h2>Everything inside<br><span style="color:var(--red)">the eBook</span></h2>
+    <div class="rule"></div>
+    <div class="benefit-grid">
+      <div class="benefit-item"><div class="benefit-icon">01</div><div class="benefit-title">The Unlock Method</div><p class="benefit-desc">6 pillars to free your presence and transform your life permanently.</p></div>
+      <div class="benefit-item"><div class="benefit-icon">02</div><div class="benefit-title">5 Practical Exercises</div><p class="benefit-desc">Applicable today. Posture, breathing, gaze, movement and presence.</p></div>
+      <div class="benefit-item"><div class="benefit-icon">03</div><div class="benefit-title">The Mechanics of Blocking</div><p class="benefit-desc">Understand exactly why you block and how it affects every area of your life.</p></div>
+      <div class="benefit-item"><div class="benefit-icon">04</div><div class="benefit-title">3-Week Program</div><p class="benefit-desc">A progressive daily plan to incorporate unlocking as identity.</p></div>
+      <div class="benefit-item"><div class="benefit-icon">05</div><div class="benefit-title">Leadership & Legacy</div><p class="benefit-desc">How body presence impacts your leadership, relationships and legacy.</p></div>
+      <div class="benefit-item"><div class="benefit-icon">06</div><div class="benefit-title">Premium Design</div><p class="benefit-desc">50 pages with editorial layout. Dynamic, scannable and engaging reading.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="container fade-up">
+    <span class="section-tag">The 6 pillars</span>
+    <h2>The Method<br><span style="color:var(--red)">in 6 steps</span></h2>
+    <div class="rule"></div>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-num">01</div><div class="pillar-content"><div class="pillar-title">Awareness</div><p class="pillar-desc">Observe your body without correcting. The first step is to notice.</p></div></div>
+      <div class="pillar"><div class="pillar-num">02</div><div class="pillar-content"><div class="pillar-title">Breathing</div><p class="pillar-desc">Deep breathing = emotional control. The most powerful regulator you have.</p></div></div>
+      <div class="pillar"><div class="pillar-num">03</div><div class="pillar-content"><div class="pillar-title">Movement</div><p class="pillar-desc">Free movement = liberation. The body holds memories that only movement releases.</p></div></div>
+      <div class="pillar"><div class="pillar-num">04</div><div class="pillar-content"><div class="pillar-title">Expression</div><p class="pillar-desc">To express = to leave the block. Voice, gesture and gaze are extensions of your unlocking.</p></div></div>
+      <div class="pillar"><div class="pillar-num">05</div><div class="pillar-content"><div class="pillar-title">Exposure</div><p class="pillar-desc">Small risks = great growth. Every step forward weakens the block.</p></div></div>
+      <div class="pillar"><div class="pillar-num">06</div><div class="pillar-content"><div class="pillar-title">Integration</div><p class="pillar-desc">You don't change — you unlock. Incorporate it as identity, not as technique.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="transformation">
+  <div class="container fade-up">
+    <span class="section-tag">The transformation</span>
+    <h2>Before and<br><span style="color:var(--red)">after</span></h2>
+    <div class="rule"></div>
+    <div class="before-after">
+      <div class="before">
+        <div class="ba-label">Before — Blocked</div>
+        <ul class="ba-list">
+          <li><span class="ba-marker">✗</span><span class="ba-text"><strong>Blocked</strong><span>Closed body, blocked energy</span></span></li>
+          <li><span class="ba-marker">✗</span><span class="ba-text"><strong>Invisible</strong><span>Goes unnoticed anywhere</span></span></li>
+          <li><span class="ba-marker">✗</span><span class="ba-text"><strong>Contained</strong><span>Stores more than he expresses</span></span></li>
+          <li><span class="ba-marker">✗</span><span class="ba-text"><strong>Reactive</strong><span>Acts on impulse or freezes</span></span></li>
+          <li><span class="ba-marker">✗</span><span class="ba-text"><strong>Empty</strong><span>Does but doesn't feel. Lives but isn't present.</span></span></li>
+        </ul>
+      </div>
+      <div class="after">
+        <div class="ba-label">After — Unlocked</div>
+        <ul class="ba-list">
+          <li><span class="ba-marker">✓</span><span class="ba-text"><strong>Present</strong><span>Occupies space with intention and strength</span></span></li>
+          <li><span class="ba-marker">✓</span><span class="ba-text"><strong>Confident</strong><span>Security that comes from within</span></span></li>
+          <li><span class="ba-marker">✓</span><span class="ba-text"><strong>Perceived</strong><span>His energy speaks before he does</span></span></li>
+          <li><span class="ba-marker">✓</span><span class="ba-text"><strong>Intentional</strong><span>Acts with purpose and clarity</span></span></li>
+          <li><span class="ba-marker">✓</span><span class="ba-text"><strong>Alive</strong><span>Feels. Expresses. Connects. Impacts.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container fade-up">
+    <span class="section-tag">Who has already unlocked</span>
+    <h2>Real<br><span style="color:var(--red)">results</span></h2>
+    <div class="rule"></div>
+    <div class="testi-grid">
+      <div class="testi-item">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I spent 20 years building authority in my field. But I froze in the most important meetings. After applying the method, my voice gained a weight I never had. People listen to me differently.</p>
+        <div class="testi-author">Marco A.</div>
+        <div class="testi-role">Commercial Director, 47 years old</div>
+      </div>
+      <div class="testi-item">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">My 15-year-old son told me: Dad, you've changed. I can't explain how, but you seem more like yourself. That broke me in a good way. No leadership book gave me that.</p>
+        <div class="testi-author">Ricardo M.</div>
+        <div class="testi-role">Executive, 49 years old</div>
+      </div>
+      <div class="testi-item">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I applied the presence pillar before a decisive meeting. I closed the biggest contract of my career that day. Real presence sells. This is not motivation — it is method.</p>
+        <div class="testi-author">Felipe R.</div>
+        <div class="testi-role">CEO, 52 years old</div>
+      </div>
+      <div class="testi-item">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I'm a doctor. I knew everything about other people's bodies. I knew nothing about my own block. In one week of consistent practice I felt like myself again for the first time in years.</p>
+        <div class="testi-author">André L.</div>
+        <div class="testi-role">Physician, 44 years old</div>
+      </div>
+    </div>
+    <div class="testi-note">The testimonials above are from real clients of the method. Individual results vary according to consistency of application.</div>
+  </div>
+</section>
+
+<section class="price-section">
+  <div class="container fade-up" style="text-align:center;">
+    <span class="section-tag">Investment</span>
+    <h2 style="margin-bottom:40px;">Your<br><span style="color:var(--red)">instant access</span></h2>
+    <div class="timer-block">
+      <div class="timer-label">⏱ Offer ends in</div>
+      <div class="timer-digits">
+        <div class="timer-unit"><div class="timer-num" id="t-h">00</div><div class="timer-unit-label">hours</div></div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit"><div class="timer-num" id="t-m">00</div><div class="timer-unit-label">min</div></div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit"><div class="timer-num" id="t-s">00</div><div class="timer-unit-label">sec</div></div>
+      </div>
+    </div>
+    <div class="price-box">
+      <span class="price-original">From $34.00</span>
+      <div class="price-main"><sup>$</sup>17</div>
+      <p class="price-note">One-time payment • Instant access • PDF download</p>
+      <a href="https://michaeldossantos.gumroad.com/l/unlock-your-body" class="price-cta">I Want to Unlock Now →</a>
+      <div class="price-guarantee"><div class="guarantee-icon">🔒</div><span>100% secure payment • 30-day guarantee • No questions asked</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee-section">
+  <div class="container">
+    <div class="guarantee-box">
+      <div class="guarantee-badge"><span class="days">30</span><span class="dias">DAYS</span></div>
+      <div>
+        <h3 style="font-family:'Oswald',sans-serif; font-size:22px; text-transform:uppercase; margin-bottom:10px;">Unconditional 30-day guarantee</h3>
+        <p style="margin:0; font-size:14px; color:var(--gray);">Apply the method for 30 days. If for any reason you don't like the result, we refund 100% of your investment. No bureaucracy. No questions. No risk to you — all the risk is ours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="container fade-up">
+    <span class="section-tag">Frequently asked questions</span>
+    <h2>Questions<br><span style="color:var(--red)">& answers</span></h2>
+    <div class="rule"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Do I need to be in good physical shape to apply the method?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>No. The Unlock Method is not about physical fitness. It is about body awareness and expression. Any man, at any fitness level, can apply the exercises from day one.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">How soon will I see results?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>Most readers report noticing changes in the first week of consistent practice. Solid transformation — the kind that becomes identity — happens in 21 days of daily application. Just 5 to 10 minutes a day.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Does it work for introverted men?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>Especially for them. The introverted man often has a bigger block — but the impact of liberation is proportional. Introversion is not a block. They are different things. The method works with what is blocked, not with what is natural in you.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">I've read many self-development books. Why would this be different?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>Because this is not a mindset book. Most development books work only on the mind. The Unlock Method starts from the premise that the mind follows the body — not the other way around. It is a body action system, not a mental reflection exercise.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">How do I receive the eBook after purchase?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>Immediately after payment confirmation, you receive the download link by email. Access is instant, available 24/7. The file is in PDF format, compatible with any device.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">What if I don't like it?<span class="faq-arrow">+</span></div>
+        <div class="faq-answer"><p>You have a full 30-day guarantee. If for any reason you don't like it — or simply change your mind — just send an email and we refund 100% of your investment. No questions, no bureaucracy, no risk.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="fade-up">
+    <h2>The decision<br><span style="color:var(--red)">is yours.</span></h2>
+    <div class="rule" style="margin: 20px auto;"></div>
+    <p>You can stay blocked. Or you can invest $17 and start today.</p>
+    <p style="color:var(--gold); font-weight:600;">Your body already knows what you need.</p>
+    <a href="https://michaeldossantos.gumroad.com/l/unlock-your-body" class="hero-cta">Access the eBook Now →</a>
+    <p style="margin-top:16px; font-size:12px; color:var(--gray);">From <del>$34</del> for $17 • Instant access • 30-day guarantee</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>UB</span> UNLOCK YOUR BODY</div>
+  <div class="footer-tagline">BODY • CONFIDENCE • PRESENCE</div>
+  <div class="footer-copy">© 2026 Unlock Your Body — Michael Soares. All rights reserved.</div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-price"><del>$34</del> → <strong>$17</strong></div>
+  <a href="https://michaeldossantos.gumroad.com/l/unlock-your-body" class="sticky-btn">Unlock Now →</a>
+</div>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  const sticky = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => { sticky.classList.toggle('visible', window.scrollY > 600); });
+
+  function startTimer() {
+    const KEY = 'ub_timer_end';
+    let end = sessionStorage.getItem(KEY);
+    if (!end) { end = Date.now() + 24 * 60 * 60 * 1000; sessionStorage.setItem(KEY, end); }
+    end = parseInt(end);
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      const diff = Math.max(0, end - Date.now());
+      document.getElementById('t-h').textContent = pad(Math.floor(diff / 3600000));
+      document.getElementById('t-m').textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('t-s').textContent = pad(Math.floor((diff % 60000) / 1000));
+      if (diff > 0) setTimeout(tick, 1000);
+    }
+    tick();
+  }
+  startTimer();
+
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-question.open').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+    if (!isOpen) { el.classList.add('open'); answer.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
